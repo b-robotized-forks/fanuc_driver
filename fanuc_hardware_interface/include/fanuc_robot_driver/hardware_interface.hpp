@@ -72,6 +72,11 @@ public:
 
   hardware_interface::return_type write(const rclcpp::Time& time, const rclcpp::Duration& period) override;
 
+  const std::vector<std::string>& getJointTypes() const
+  {
+    return joint_types_;
+  }
+
 private:
   struct RobotStatusValues
   {
@@ -146,6 +151,8 @@ private:
   void writeStates();
   void writeCommands();
   void readCommands();
+
+  std::vector<std::string> joint_types_;
 };
 
 }  // namespace fanuc_robot_driver
