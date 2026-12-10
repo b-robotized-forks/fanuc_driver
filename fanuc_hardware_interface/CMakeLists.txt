@@ -83,6 +83,7 @@ install(
 )
 
 ament_export_targets(export_fanuc_hardware_interface_constants)
+ament_export_dependencies(hardware_interface pluginlib fanuc_libs)
 
 install(
     DIRECTORY
